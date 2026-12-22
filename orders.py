@@ -23,12 +23,12 @@ if my_dataframe:
 		og_dataset = session.table("smoothies.public.orders")
 		edited_dataset = session.create_dataframe(editable_df)
 		try :
-        	og_dataset.merge(edited_dataset
+			og_dataset.merge(edited_dataset
                      , (og_dataset['ORDER_UID'] == edited_dataset['ORDER_UID'])
                      , [when_matched().update({'ORDER_FILLED':                                          edited_dataset['ORDER_FILLED']})]
                     )
-        	st.success('Order(s) updated! ', icon="👍")
+			st.success('Order(s) updated! ', icon="👍")
 		except :
-        	st.write('Something went wrong.')
+			st.write('Something went wrong.')
 else :
 	st.success('There are no pending orders right now.', icon = "👍")
